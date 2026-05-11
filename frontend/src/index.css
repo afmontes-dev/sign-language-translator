@@ -1,0 +1,253 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@theme {
+  /* Core Palette - Inclusión y Calidez */
+  --color-asl-bg: #060d1a;
+  --color-asl-surface: #0d1829;
+  --color-asl-card: rgba(13, 24, 41, 0.85);
+  --color-asl-border: rgba(0, 212, 177, 0.12);
+  
+  /* Primary: Teal cálido = Tecnología confiable */
+  --color-asl-teal: #00d4b1;
+  --color-asl-teal-dim: rgba(0, 212, 177, 0.15);
+  
+  /* Secondary: Ámbar = Calidez humana */
+  --color-asl-amber: #f59e0b;
+  --color-asl-amber-dim: rgba(245, 158, 11, 0.15);
+
+  /* Accents */
+  --color-asl-sky: #38bdf8;
+  --color-asl-rose: #fb7185;
+
+  /* Text */
+  --color-asl-text: #e2e8f0;
+  --color-asl-muted: #64748b;
+  --color-asl-faint: #1e293b;
+
+  /* Animations */
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-glow: glow 2.5s ease-in-out infinite alternate;
+}
+
+/* ====================================
+   BASE
+   ==================================== */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-asl-bg);
+    color: var(--color-asl-text);
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--color-asl-teal);
+    color: #000;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+}
+
+/* ====================================
+   BACKGROUND GRID & AMBIENT GLOW
+   ==================================== */
+.app-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-color: var(--color-asl-bg);
+  background-image:
+    linear-gradient(rgba(0, 212, 177, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 177, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+.ambient-glow-teal {
+  position: fixed;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 212, 177, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  top: -10%;
+  left: -15%;
+  filter: blur(40px);
+}
+
+.ambient-glow-amber {
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.06) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  bottom: -10%;
+  right: -15%;
+  filter: blur(40px);
+}
+
+/* ====================================
+   GLASS PANELS
+   ==================================== */
+.glass-panel {
+  background: var(--color-asl-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--color-asl-border);
+  box-shadow:
+    0 0 0 1px rgba(0, 212, 177, 0.05),
+    0 20px 60px -10px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-panel:hover {
+  border-color: rgba(0, 212, 177, 0.2);
+  box-shadow:
+    0 0 0 1px rgba(0, 212, 177, 0.1),
+    0 20px 60px -10px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.glass-inner {
+  background: rgba(6, 13, 26, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 16px;
+}
+
+/* ====================================
+   CAMERA BORDER ACTIVE STATE
+   ==================================== */
+@keyframes glow-border {
+  0%, 100% { border-color: rgba(0, 212, 177, 0.4); box-shadow: 0 0 20px rgba(0, 212, 177, 0.15); }
+  50% { border-color: rgba(0, 212, 177, 0.8); box-shadow: 0 0 40px rgba(0, 212, 177, 0.3); }
+}
+
+.camera-active-border {
+  animation: glow-border 2.5s ease-in-out infinite;
+  border: 2px solid rgba(0, 212, 177, 0.4);
+}
+
+/* ====================================
+   LETTER DISPLAY - grande y accesible
+   ==================================== */
+@keyframes letter-pop {
+  0% { transform: scale(0.7); opacity: 0; }
+  60% { transform: scale(1.1); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.letter-display {
+  animation: letter-pop 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* ====================================
+   WORD BUILDER CHIPS
+   ==================================== */
+@keyframes chip-slide-in {
+  from { transform: translateY(8px) scale(0.9); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.word-chip {
+  animation: chip-slide-in 0.2s ease-out forwards;
+  display: inline-flex;
+  align-items: center;
+  background: var(--color-asl-faint);
+  border: 1px solid rgba(0, 212, 177, 0.2);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--color-asl-teal);
+}
+
+/* ====================================
+   STATUS BADGE
+   ==================================== */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.status-dot.active {
+  background: var(--color-asl-teal);
+  box-shadow: 0 0 0 3px rgba(0, 212, 177, 0.2);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.status-dot.inactive {
+  background: var(--color-asl-rose);
+}
+
+/* ====================================
+   BUTTONS
+   ==================================== */
+.btn-primary {
+  background: linear-gradient(135deg, #00d4b1 0%, #00a896 100%);
+  color: #000;
+  font-weight: 700;
+  font-family: 'Space Grotesk', sans-serif;
+  border-radius: 14px;
+  padding: 14px 28px;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 20px rgba(0, 212, 177, 0.25);
+  border: none;
+  cursor: pointer;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0, 212, 177, 0.4);
+  background: linear-gradient(135deg, #00e8c3 0%, #00bfa8 100%);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-stop {
+  background: rgba(251, 113, 133, 0.1);
+  color: var(--color-asl-rose);
+  font-weight: 700;
+  font-family: 'Space Grotesk', sans-serif;
+  border-radius: 14px;
+  padding: 14px 28px;
+  transition: all 0.25s ease;
+  border: 1px solid rgba(251, 113, 133, 0.3);
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.btn-stop:hover {
+  background: rgba(251, 113, 133, 0.2);
+  border-color: rgba(251, 113, 133, 0.5);
+}
+
+/* ====================================
+   SCROLLBAR
+   ==================================== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(0, 212, 177, 0.2); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(0, 212, 177, 0.4); }
